@@ -7,8 +7,5 @@ public typealias PlatformImage = NSImage
 #endif
 
 public class Icon {
-  public init() {
-    super()
-  }
   public var bitmaps: [PlatformImage] = []
 }
