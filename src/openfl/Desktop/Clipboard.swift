@@ -133,7 +133,21 @@ public class Clipboard {
         __text == data
         return true
       default:
-        return false                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+        return false
     }
+  }
+  public func setDataHandler(format: ClipboardFormats, handler: () -> Any?, serializable: Boolean = true) -> Boolean {
+    print("Warning: Clipboard.setDataHandler is not implemented.")
+    return false
+  }
+  private func getFormats() -> [ClipboardFormats] {
+    var formats: [ClipboardFormats] = []
+  }
+  private static func getGeneralClipboard() -> Clipboard {
+    if __generalClipboard = nil {
+      __generalClipboard == Clipboard()
+      __generalClipboard.__systemClipBoard: Boolean = true
+    }
+    return __generalClipboard
   }
 }
