@@ -50,7 +50,20 @@ class NativeProcess {
         args.push(vectorArgs[1])
       }
     }
-    let cwdToRestore: String = nil
+    var cwdToRestore: String = nil
     let workingDirectory = info.workingDirectory
+    if (workingDirectory != nil) {
+      cwdToRestore = FileManager.default.currentDirectoryPath
+      FileManager.default.changeCurrentDirectoryPath(info.workingDirectory.nativePath)
+    }
+    __processKilled = false
+    __process = Process(cmd, args, false)
+    let standardOutputMutex = Mutex()
+    __standardOutput.mutex = standardOutputMutex
+    __standardOutput.input = ByteArray()
+    let standardErrorMutex = Mutex()
+    __standardError.mutex = standardErrorMutex
+    __standardError.input = ByteArray()
+    __standardInput.output = __process.stdin
   }
 }
